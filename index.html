@@ -1,452 +1,869 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Daniil Fedorov CV</title>
-   <style>
-      body {
-         font-family: Arial, sans-serif;
-         background: #f7f7f7;
-         margin: 0;
-         padding: 0;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daniil Fedorov — CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Momo+Trust+Display&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #181c19;
+      color: #ede2ec;
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-width: 1280px;
+      overflow-x: auto;
+    }
+
+    /* Center the desktop layout inside full-bleed artwork sections. */
+    .desktop-frame {
+      width: 100%;
+      position: relative;
+      background-color: #181c19;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding-bottom: 4px;
+    }
+
+    /* Header */
+    .header {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1280px;
+      height: 70px;
+      background-color: #181c19;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 85px;
+      overflow: clip;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 37px;
+      align-items: center;
+      font-size: 14px;
+      color: #c4baf6;
+      white-space: nowrap;
+    }
+
+    .nav-buttons a {
+      color: #c4baf6;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .nav-buttons a:hover {
+      opacity: 0.8;
+    }
+
+    .btn-cv-container {
+      position: relative;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-cv-bg {
+      background-color: #dfd7eb;
+      height: 36px;
+      width: 180px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, background-color 0.15s;
+    }
+
+    .btn-cv-container:hover .btn-cv-bg {
+      background-color: #ede6f5;
+      transform: translateY(-1px);
+    }
+
+    .btn-cv-text {
+      color: #181c19;
+      font-size: 14px;
+      font-weight: 400;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* Main page / Hero */
+    .main-page {
+      position: relative;
+      width: 1276px;
+      height: 699px;
+      overflow: clip;
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      position: absolute;
+      left: 69px;
+      top: 297px;
+      width: 1137px;
+      font: 400 128px/1.253 'Momo Trust Display', 'Geist', sans-serif;
+      white-space: nowrap;
+      color: #c4baf6;
+    }
+
+    @supports (background-clip: text) or (-webkit-background-clip: text) {
+      .hero-name {
+        /* The glyphs are fixed in the layout. Only the texture moves. */
+        background: url('assets/daniil_fedorov.png') center
+          calc(50% + var(--texture-offset, 0px)) / cover no-repeat;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-name { --texture-offset: 0px !important; }
+    }
+
+    .hero-role, .hero-credentials, .hero-focus, .hero-project {
+      position: absolute;
+      left: 81px;
+    }
+
+    .hero-role {
+      top: 187px;
+      color: #c4baf6;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .hero-credentials { top: 231px; }
+    .hero-focus, .hero-project { width: 469.587px; font-size: 15px; }
+    .hero-focus { top: 521px; }
+    .hero-project { left: 734.41px; top: 523px; }
+
+    h2 { font-weight: 400; }
+
+    /* Skills */
+    .skills {
+      position: relative;
+      width: 100%;
+      min-height: max(667px, 100svh);
+      flex-shrink: 0;
+      overflow: clip;
+      padding-top: 153px;
+      padding-bottom: 122px;
+      padding-left: calc((100% - 1280px) / 2 + 84px);
+      padding-right: 488px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 80px;
+    }
+
+    .skills-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .skills-title {
+      position: relative;
+      font-size: 20px;
+      color: #ede2ec;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    .skills-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 233px;
+      width: 680px;
+      font-size: 16px;
+    }
+
+    .skill-item { color: #ede2ec; }
+
+    /* Experience */
+    .experience {
+      position: relative;
+      width: 1224px;
+      height: 1527px;
+      padding: 66px 35px 66px 54px;
+      display: flex;
+      align-items: flex-start;
+      gap: 289px;
+      overflow: clip;
+      flex-shrink: 0;
+    }
+
+    .experience-title {
+      font-size: 20px;
+      color: #ede2ec;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .experience-block {
+      flex: 1 0 0;
+      min-width: 1px;
+      border-left: 1px solid #c4baf6;
+      border-right: 1px solid #c4baf6;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 85px;
+      align-items: flex-start;
+      font-size: 16px;
+    }
+
+    .exp-entry {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: max-content;
+      grid-rows: max-content;
+      align-items: start;
+      flex-shrink: 0;
+    }
+
+    .exp-entry-col {
+      grid-column: 1;
+      grid-row: 1;
+      position: relative;
+    }
+
+    .exp-name-role {
+      width: 280px;
+      color: #c4baf6;
+      line-height: normal;
+    }
+
+    .exp-role-title {
+      color: #ede2ec;
+    }
+
+    .exp-date-loc {
+      color: #ede2ec;
+      text-align: right;
+      line-height: normal;
+    }
+
+    .exp-list {
+      list-style-type: disc;
+      color: #ede2ec;
+      width: 633px;
+      padding-left: 24px;
+      line-height: normal;
+    }
+
+    .exp-list li {
+      margin-bottom: 0;
+    }
+
+    .exp-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Education */
+    .education {
+      position: relative;
+      width: 100%;
+      min-height: max(715px, 100svh);
+      overflow: clip;
+      flex-shrink: 0;
+    }
+
+    .education-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .education-content {
+      position: absolute;
+      left: calc(50% - 1px);
+      top: 61px;
+      white-space: nowrap;
+      font-size: 16px;
+      color: #ede2ec;
+    }
+
+    .education-title-edu {
+      position: absolute;
+      right: calc(50% - 426px);
+      top: 61px;
+      transform: translateX(100%);
+      font-size: 20px;
+      color: #ffffff;
+    }
+
+    .education-title-cert {
+      position: absolute;
+      right: calc(50% - 377px);
+      top: 395px;
+      transform: translateX(100%);
+      font-size: 20px;
+      color: #ffffff;
+    }
+
+    /* Contacts */
+    .contacts {
+      position: relative;
+      width: 1280px;
+      height: 490px;
+      overflow: clip;
+      flex-shrink: 0;
+    }
+
+    .contacts-cta {
+      position: absolute;
+      left: 83px;
+      top: calc(50% - 178px);
+      font-size: 20px;
+      color: #c4baf6;
+      white-space: nowrap;
+    }
+
+    .contacts-line {
+      position: absolute;
+      left: 83px;
+      right: 98px;
+      top: 138px;
+      height: 0;
+    }
+
+    .contacts-arrows {
+      position: absolute;
+      left: 447px;
+      top: 195.32px;
+      width: 38.5px;
+      height: 112.36px;
+    }
+
+    .contacts-links {
+      position: absolute;
+      left: 502px;
+      top: 189px;
+      font-size: 16px;
+      color: #ede2ec;
+      white-space: nowrap;
+      line-height: normal;
+    }
+
+    .contacts-links a {
+      color: #ede2ec;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .contacts-links a:hover {
+      color: #c4baf6;
+    }
+
+    /* PDF Modal Viewer */
+    .pdf-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .pdf-modal.active {
+      display: flex;
+    }
+
+    .pdf-dialog {
+      background: #181c19;
+      border: 1px solid rgba(196, 186, 246, 0.25);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1040px;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .pdf-header {
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(196, 186, 246, 0.15);
+      background-color: #141715;
+    }
+
+    .pdf-tabs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pdf-tab-btn {
+      background: transparent;
+      border: 1px solid rgba(196, 186, 246, 0.25);
+      color: #ede2ec;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .pdf-tab-btn.active, .pdf-tab-btn:hover {
+      background: #c4baf6;
+      color: #181c19;
+      font-weight: 600;
+    }
+
+    .pdf-close {
+      background: transparent;
+      border: none;
+      color: #a39ca7;
+      font-size: 26px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+    }
+
+    .pdf-close:hover {
+      color: #fff;
+    }
+
+    .pdf-frame {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .skills-bg, .education-bg {
+        transform: translateY(var(--art-offset, 0px)) scale(1.05);
       }
 
-      .container {
-         max-width: 900px;
-         margin: 40px auto;
-         background: #fff;
-         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-         border-radius: 10px;
-         padding: 24px 16px 16px 16px;
+      .motion-ready [data-reveal] {
+        opacity: 0;
+        translate: 0 8px;
+        transition: opacity 350ms ease-out, translate 350ms ease-out;
       }
 
-      h1 {
-         text-align: center;
-         color: #333;
-         margin-bottom: 24px;
+      .motion-ready [data-reveal].is-visible,
+      .motion-ready [data-reveal]:focus-within {
+        opacity: 1;
+        translate: none;
       }
 
-      .pdf-viewer {
-         width: 100%;
-         height: 80vh;
-         border: none;
-         border-radius: 8px;
-         box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      .motion-ready .experience-block { position: relative; border-color: transparent; }
+      .motion-ready .experience-block::before,
+      .motion-ready .experience-block::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        width: 1px;
+        background: #c4baf6;
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 850ms ease-out;
       }
+      .motion-ready .experience-block::before { left: -1px; }
+      .motion-ready .experience-block::after { right: -1px; }
+      .motion-ready .experience-block.is-visible::before,
+      .motion-ready .experience-block.is-visible::after { transform: scaleY(1); }
 
-      .fallback {
-         text-align: center;
-         margin-top: 20px;
-      }
+      .contact-arrow { transition: translate 160ms ease-out; }
+      .contact-arrow.is-active { translate: 5px 0; }
+    }
 
-      .fallback a {
-         color: #0074d9;
-         text-decoration: underline;
-      }
+    .nav-buttons a {
+      text-decoration: underline transparent;
+      text-underline-offset: 5px;
+      transition: text-decoration-color 150ms ease-out;
+    }
+    .nav-buttons a:hover,
+    .nav-buttons a:focus-visible { opacity: 1; text-decoration-color: currentColor; }
+    .btn-cv-container:hover .btn-cv-bg,
+    .btn-cv-container:focus-visible .btn-cv-bg {
+      transform: none;
+      background-color: #eee6f7;
+    }
 
-      /* ---------- Кнопки в углу ---------- */
-      .corner-btn {
-         position: fixed;
-         top: 18px;
-         font-size: 28px;
-         line-height: 1;
-         background: none;
-         border: none;
-         cursor: pointer;
-         z-index: 1001;
-         opacity: 0.7;
-         transition: opacity 0.2s, transform 0.2s;
-      }
-
-      .corner-btn:hover {
-         opacity: 1;
-         transform: scale(1.12);
-      }
-
-      .easter-egg-btn {
-         right: 24px;
-      }
-
-      .tea-btn {
-         right: 74px;
-         font-size: 30px;
-      }
-
-      /* ---------- Easter egg: сердце ---------- */
-      .heart-overlay {
-         display: none;
-         position: fixed;
-         top: 0;
-         left: 0;
-         right: 0;
-         bottom: 0;
-         background: rgba(0, 0, 0, 0.45);
-         z-index: 1002;
-         justify-content: center;
-         align-items: center;
-      }
-
-      .heart-overlay.active {
-         display: flex;
-      }
-
-      .heart {
-         width: 100px;
-         height: 100px;
-         transform: rotate(45deg);
-         transform-origin: center;
-         position: relative;
-         background: #FFB6C1;
-         margin: 100px auto;
-      }
-
-      .heart::before,
-      .heart::after {
-         content: '';
-         position: absolute;
-         width: 100px;
-         height: 100px;
-         border-radius: 50%;
-         background: #FFB6C1;
-      }
-
-      .heart::before {
-         left: -50px;
-      }
-
-      .heart::after {
-         top: -50px;
-      }
-
-      .close-heart {
-         position: absolute;
-         top: 24px;
-         right: 32px;
-         font-size: 32px;
-         color: #fff;
-         background: none;
-         border: none;
-         cursor: pointer;
-         z-index: 1003;
-      }
-
-      /* ---------- Чайная сцена ---------- */
-      .tea-overlay {
-         display: none;
-         position: fixed;
-         inset: 0;
-         z-index: 1010;
-         background:
-            radial-gradient(circle at 50% 35%, #55402f 0%, #2a1d16 55%, #150e0a 100%);
-         justify-content: center;
-         align-items: center;
-         cursor: pointer;
-         overflow: hidden;
-         -webkit-tap-highlight-color: transparent;
-      }
-
-      .tea-overlay.active {
-         display: flex;
-      }
-
-      .tea-overlay::after {
-         /* мягкая виньетка */
-         content: '';
-         position: absolute;
-         inset: 0;
-         pointer-events: none;
-         background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
-      }
-
-      .tea-scene {
-         position: relative;
-         z-index: 2;
-         display: flex;
-         flex-direction: column;
-         align-items: center;
-         padding: 24px 16px;
-         max-height: 100%;
-         animation: sceneIn 0.5s cubic-bezier(.2, .8, .3, 1);
-      }
-
-      @keyframes sceneIn {
-         from {
-            opacity: 0;
-            transform: translateY(24px) scale(0.95);
-         }
-
-         to {
-            opacity: 1;
-            transform: none;
-         }
-      }
-
-      .tea-cup {
-         width: clamp(130px, 24vw, 200px);
-         height: auto;
-         display: block;
-         filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.45));
-      }
-
-      .cup-body {
-         fill: #f8f2e7;
-      }
-
-      .cup-handle {
-         fill: none;
-         stroke: #f8f2e7;
-         stroke-width: 11;
-         stroke-linecap: round;
-      }
-
-      .tea-liquid {
-         fill: #b07a4c;
-      }
-
-      .saucer {
-         fill: #e6dac6;
-      }
-
-      .steam {
-         fill: none;
-         stroke: rgba(255, 255, 255, 0.55);
-         stroke-width: 3;
-         stroke-linecap: round;
-         animation: steam 3.6s ease-in-out infinite;
-      }
-
-      @keyframes steam {
-         0% {
-            opacity: 0;
-            transform: translateY(6px) scaleX(1);
-         }
-
-         35% {
-            opacity: 0.65;
-         }
-
-         100% {
-            opacity: 0;
-            transform: translateY(-22px) scaleX(1.35);
-         }
-      }
-
-      .tea-string {
-         width: 2px;
-         height: 34px;
-         background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.25));
-         border-radius: 2px;
-      }
-
-      .tea-tag {
-         position: relative;
-         padding: 10px 10px 12px;
-         background: #fdf7ea;
-         border-radius: 8px;
-         box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
-         transform: rotate(-1.5deg);
-         max-width: min(460px, 84vw);
-      }
-
-      .tea-tag::before {
-         /* дырочка, через которую продета верёвочка */
-         content: '';
-         position: absolute;
-         top: 5px;
-         left: 50%;
-         width: 7px;
-         height: 7px;
-         margin-left: -3.5px;
-         border-radius: 50%;
-         background: #d9cdb6;
-         box-shadow: 0 0 0 2px #fdf7ea;
-      }
-
-      .tea-tag.pop {
-         animation: tagIn 0.45s cubic-bezier(.2, .8, .3, 1);
-      }
-
-      @keyframes tagIn {
-         from {
-            opacity: 0;
-            transform: rotate(-1.5deg) translateY(18px) scale(0.92);
-         }
-
-         to {
-            opacity: 1;
-            transform: rotate(-1.5deg) translateY(0) scale(1);
-         }
-      }
-
-      .tea-tag img {
-         display: block;
-         margin-top: 6px;
-         max-width: 100%;
-         max-height: 42vh;
-         border-radius: 4px;
-         background: #fff;
-      }
-
-      .tea-hint {
-         margin-top: 20px;
-         color: rgba(255, 235, 215, 0.55);
-         font-size: 14px;
-         letter-spacing: 0.04em;
-         text-align: center;
-         user-select: none;
-      }
-
-      .close-tea {
-         position: absolute;
-         top: 18px;
-         right: 26px;
-         font-size: 34px;
-         line-height: 1;
-         color: rgba(255, 240, 225, 0.8);
-         background: none;
-         border: none;
-         cursor: pointer;
-         z-index: 1012;
-         transition: color 0.2s, transform 0.2s;
-      }
-
-      .close-tea:hover {
-         color: #fff;
-         transform: scale(1.1);
-      }
-   </style>
+    .contacts-arrows svg { display: block; }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-buttons a, .btn-cv-bg, .contacts-links a { transition: none; }
+    }
+  </style>
 </head>
-
 <body>
-   <!-- Easter egg: сердце -->
-   <button class="corner-btn easter-egg-btn" title="Valentine's surprise" aria-label="Show heart"
-      onclick="document.querySelector('.heart-overlay').classList.add('active')">❤️</button>
 
-   <div class="heart-overlay" onclick="this.classList.remove('active')">
-      <button class="close-heart" title="Close" aria-label="Close"
-         onclick="event.stopPropagation(); this.parentElement.classList.remove('active')">&times;</button>
-      <h2 style="text-align: center; color: #FFB6C1; position: fixed; top: 24px;">Сднем святого валентина!!!!!</h2> <br>
-      <h2 style="text-align: center; color: #FFB6C1; position: fixed; top: 48px;">(наверное)</h2> <br>
-      <div class="heart"></div>
-   </div>
+  <div class="desktop-frame">
 
-   <!-- Кнопка-чашка -->
-   <button class="corner-btn tea-btn" id="teaBtn" title="Чашечка чая" aria-label="Открыть чашку чая">☕</button>
+    <!-- Header (id: 1:4) -->
+    <header class="header">
+      <nav class="nav-buttons">
+        <a href="#main">MAIN</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#experience">EXPERIENCE</a>
+        <a href="#education">EDUCATION</a>
+      </nav>
+      <a class="btn-cv-container" id="openCvBtn" href="output/pdf/gamedev_programmer.pdf">
+        <div class="btn-cv-bg">
+          <span class="btn-cv-text">GET MY CV FILE</span>
+        </div>
+      </a>
+    </header>
 
-   <!-- Чайная сцена -->
-   <div class="tea-overlay" id="teaOverlay">
-      <button class="close-tea" id="closeTea" title="Закрыть" aria-label="Закрыть">&times;</button>
-
-      <div class="tea-scene">
-         <svg class="tea-cup" viewBox="0 0 220 160" aria-hidden="true">
-            <!-- пар -->
-            <g>
-               <path class="steam" style="animation-delay:0s" d="M85 45 C 78 32, 92 24, 85 8" />
-               <path class="steam" style="animation-delay:1.2s" d="M110 45 C 103 30, 117 22, 110 4" />
-               <path class="steam" style="animation-delay:2.4s" d="M135 45 C 128 32, 142 24, 135 8" />
-            </g>
-            <!-- ручка -->
-            <path class="cup-handle" d="M163 74 C 202 74, 202 112, 160 112" />
-            <!-- блюдце -->
-            <ellipse class="saucer" cx="110" cy="142" rx="82" ry="9" />
-            <!-- корпус чашки -->
-            <path class="cup-body" d="M45 60 H 175 L 160 125 Q 110 140 60 125 Z" />
-            <!-- чай -->
-            <ellipse class="tea-liquid" cx="110" cy="60" rx="65" ry="10" />
-         </svg>
-
-         <div class="tea-string"></div>
-
-         <div class="tea-tag" id="teaTag">
-            <img id="teaImage" alt="Этикетка от чайного пакетика" draggable="false">
-         </div>
-
-         <div class="tea-hint">нажми, чтобы перевернуть этикетку 🍃</div>
+    <!-- Main page (id: 1:13) -->
+    <section class="main-page" id="main">
+      <div class="main-text" data-node-id="1:14">
+        <p class="hero-role">Software Developer</p>
+        <p class="hero-credentials">2.5+ years in game tech · C++, C#</p>
+        <h1 class="hero-name" data-node-id="1:19">DANIIL FEDOROV</h1>
+        <p class="hero-focus">Specialized in locomotion, gameplay, animation, AI systems<br>
+          Experienced with Unity and proprietary<br>C++ game engines</p>
+        <p class="hero-project">Co-founded UwU Novels: created a Unity WebGL visual-novel engine, integrated cloud microservices, raised $19k seed funding, and grew the platform to 500+ users</p>
       </div>
-   </div>
+    </section>
 
-   <div class="container">
-      <p style="text-align:center;"><a href="cpp-engine-cv.html" style="color:#0074d9;">View C++ Engine Programmer CV</a></p>
-      <h1>Daniil Fedorov — CV</h1>
-      <iframe class="pdf-viewer" src="output/pdf/gamedev_programmer.pdf"></iframe>
-      <div class="fallback">
-         <p>If the PDF is not displayed, <a href="output/pdf/gamedev_programmer.pdf" target="_blank">click here to download or view
-               the CV</a>.</p>
+    <!-- Skills (id: 1:20) -->
+    <section class="skills" id="skills">
+      <img src="assets/skills.png" alt="" class="skills-bg">
+      <h2 class="skills-title" data-reveal>SKILLS</h2>
+      <div class="skills-grid">
+        <!-- C++ -->
+        <div class="skill-item">
+          <p>C++</p>
+          <p>&ZeroWidthSpace;</p>
+          <p>ImGUI, OpenGL, CMake</p>
+        </div>
+        <!-- C# -->
+        <div class="skill-item">
+          <p>C#</p>
+          <p>&ZeroWidthSpace;</p>
+          <p>NUnit</p>
+        </div>
+        <!-- Unity -->
+        <div class="skill-item" style="color: #f5f5f5;">
+          <p>Unity</p>
+          <p>&ZeroWidthSpace;</p>
+          <p>Zenject, UniTask, UniRX, DOTween</p>
+        </div>
+        <!-- Architecture -->
+        <div class="skill-item">
+          <p>Architecture</p>
+          <p>&ZeroWidthSpace;</p>
+          <p>DDD, TDD, ECS, MVVM</p>
+        </div>
+        <!-- Tools -->
+        <div class="skill-item">
+          <p>Tools</p>
+          <p>&ZeroWidthSpace;</p>
+          <p>Figma, Jira, Git, GitHub</p>
+        </div>
+        <!-- Microservices -->
+        <div class="skill-item">
+          <p>Microservices</p>
+          <p>&ZeroWidthSpace;</p>
+          <p>Yandex.Cloud, S3, Serverless, Auth</p>
+        </div>
       </div>
-   </div>
+    </section>
 
-   <script>
-      /* ================== Чайные этикетки ================== */
-      const DARLING_COUNT = 18;
-      const DARLING_PATH = 'darling/My_darling';   // + N + '.jpg'
+    <!-- Experience (id: 1:29) -->
+    <section class="experience" id="experience">
+      <h2 class="experience-title" data-reveal>EXPERIENCE</h2>
+      <div class="experience-block">
 
-      const overlay = document.getElementById('teaOverlay');
-      const teaBtn = document.getElementById('teaBtn');
-      const closeBtn = document.getElementById('closeTea');
-      const img = document.getElementById('teaImage');
-      const tag = document.getElementById('teaTag');
+        <!-- Eagle Dynamics (id: 1:32) -->
+        <div class="exp-entry" data-reveal>
+          <div class="exp-entry-col exp-name-role" style="margin-left: 1px; margin-top: 0; width: 180px;">
+            <p>Eagle Dynamics</p>
+            <p>&ZeroWidthSpace;</p>
+            <p>&ZeroWidthSpace;</p>
+            <p class="exp-role-title">Engine Programmer</p>
+          </div>
+          <div class="exp-entry-col exp-date-loc" style="margin-left: 489px; margin-top: 99px; width: 144px;">
+            <p>Apr 2024 - Present</p>
+            <p>Moscow, Russia</p>
+          </div>
+          <ul class="exp-entry-col exp-list" style="margin-top: 169px; min-height: 114px;">
+            <li>Maintained the animation-based locomotion system for NPCs in the simulator’s custom engine.</li>
+            <li>Implemented IK algorithms and developed AI systems including decision-making, pathfinding, and obstacle avoidance.</li>
+            <li>Created a dedicated testing submodule and debugging tools for AI development and validation.</li>
+          </ul>
+        </div>
 
-      let lastIndex = -1;
+        <!-- UwU Novels (id: 1:36) -->
+        <div class="exp-entry" data-reveal>
+          <div class="exp-entry-col exp-name-role" style="margin-left: 0; margin-top: 0; width: 280px;">
+            <p>UwU Novels</p>
+            <p>&ZeroWidthSpace;</p>
+            <p>&ZeroWidthSpace;</p>
+            <p class="exp-role-title">Co-Founder &amp; Lead Engine Programmer</p>
+          </div>
+          <div class="exp-entry-col exp-date-loc" style="margin-left: 472px; margin-top: 64px; width: 160px;">
+            <p>Apr 2024 - July 2025</p>
+            <p>Moscow, Russia</p>
+          </div>
+          <ul class="exp-entry-col exp-list" style="margin-top: 148px; min-height: 178px;">
+            <li>Leading development of a no-code visual novel platform with a team of 3–5 developers.</li>
+            <li>Built a custom Unity WebGL game engine using MVVM architecture; worked extensively with UniTask, UniRx, DOTween.</li>
+            <li>Integrated with Yandex.Cloud services (S3, OAuth, serverless) and frontend (React.js).</li>
+            <li>Set up CI/CD with Jenkins (local builds) and GitHub Actions (cloud microservices).</li>
+            <li>Raised $19K+ in funding and reached 500+ registered users.</li>
+            <li>Hosted our own game jam with 100 participants and 30 published visual novels.</li>
+          </ul>
+        </div>
 
-      /* случайный номер, не совпадающий с предыдущим */
-      function randomIndex() {
-         if (DARLING_COUNT <= 1) return 1;
-         let i;
-         do {
-            i = Math.floor(Math.random() * DARLING_COUNT) + 1;
-         } while (i === lastIndex);
-         lastIndex = i;
-         return i;
+        <!-- Saber Interactive (id: 1:40) -->
+        <div class="exp-entry" data-reveal>
+          <div class="exp-entry-col exp-name-role" style="margin-left: 0; margin-top: 0; width: 208px;">
+            <p>Saber Interactive</p>
+            <p>&ZeroWidthSpace;</p>
+            <p>&ZeroWidthSpace;</p>
+            <p class="exp-role-title">Junior Gameplay Programmer</p>
+          </div>
+          <div class="exp-entry-col exp-date-loc" style="margin-left: 472px; margin-top: 66px; width: 161px;">
+            <p>Apr 2023 - Apr 2024</p>
+            <p>Remote</p>
+          </div>
+          <ul class="exp-entry-col exp-list" style="margin-top: 146px; min-height: 162px;">
+            <li>Worked on a first-person title using an in-house game engine and a proprietary scripting language to implement animation-driven gameplay and locomotion.</li>
+            <li>Developed a parkour module and animation-driven interactive props (doors, buttons, ledges).</li>
+            <li>Fixed a critical animation bug deep in the engine core (C++).</li>
+            <li>Wrote integration tests to validate complex animation/gameplay logic.</li>
+            <li>Collaborated closely with QA and animators to polish motion flow and ensure smooth, immersive gameplay.</li>
+          </ul>
+        </div>
+
+        <!-- Yandex (id: 1:44) -->
+        <div class="exp-entry" data-reveal>
+          <div class="exp-entry-col exp-name-role" style="margin-left: 0; margin-top: 0; width: 237px;">
+            <p>Yandex</p>
+            <p>&ZeroWidthSpace;</p>
+            <p>&ZeroWidthSpace;</p>
+            <p class="exp-role-title">C++ Backend Programmer</p>
+          </div>
+          <div class="exp-entry-col exp-date-loc" style="margin-left: 434px; margin-top: 47px; width: 198px;">
+            <p>Nov 2021 - Apr 2022</p>
+            <p>Moscow, Russia</p>
+          </div>
+          <ul class="exp-entry-col exp-list" style="margin-top: 110px; min-height: 65px;">
+            <li>Maintained and extended a high-load C++ backend for the ads engine.</li>
+            <li>Wrote unit tests in Python and SQL queries to validate test results and data integrity.</li>
+            <li>Configured and monitored A/B tests to evaluate feature impact.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Education (id: 1:48) -->
+    <section class="education" id="education">
+      <img src="assets/education.png" alt="" class="education-bg">
+      <h2 class="education-title-edu" data-reveal>EDUCATION</h2>
+      <h2 class="education-title-cert" data-reveal>CERTIFICATIONS</h2>
+
+      <div class="education-content">
+        <!-- HSE Master -->
+        <div style="position: absolute; left: 0; top: 103px;">
+          <p>Higher School of Economics</p>
+          <p>System and Software Engineering</p>
+        </div>
+        <div style="position: absolute; left: 517px; top: 103px; transform: translateX(-100%); text-align: right;">
+          <p>Sep 2024 - Jun 2026</p>
+          <p>Master of Engineering - MEng</p>
+        </div>
+
+        <!-- HSE Bachelor -->
+        <div style="position: absolute; left: 0; top: 219px;">
+          <p>Higher School Of Economics</p>
+          <p>Software Engineering</p>
+        </div>
+        <div style="position: absolute; left: 517px; top: 219px; transform: translateX(-100%); text-align: right;">
+          <p>Sep 2020 - Jul 2024</p>
+          <p>Bachelor</p>
+        </div>
+
+        <!-- TOEFL -->
+        <div style="position: absolute; left: 0; top: 439px;">
+          <p>TOEFL IBT 91/120</p>
+          <p>English</p>
+        </div>
+        <div style="position: absolute; left: 453px; top: 437px;">
+          <p>Mar 2024</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts (id: 1:58) -->
+    <footer class="contacts">
+      <p class="contacts-cta" data-reveal>READY TO BUILD SOMETHING TOGETHER?</p>
+      
+      <!-- Line -->
+      <div class="contacts-line">
+        <img src="assets/cv-dan-line.svg" alt="">
+      </div>
+
+      <!-- Arrows -->
+      <div class="contacts-arrows">
+        <svg aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="38.5" height="112.364" viewBox="0 0 38.5 112.364" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Arrows for contacts">
+<path class="contact-arrow" id="Arrow 1" d="M0 3.68198L0 4.18198L38 4.18198V3.68198V3.18198L0 3.18198L0 3.68198ZM38.3536 4.03553C38.5488 3.84027 38.5488 3.52369 38.3536 3.32843L35.1716 0.146447C34.9763 -0.0488155 34.6597 -0.0488155 34.4645 0.146447C34.2692 0.341709 34.2692 0.658291 34.4645 0.853554L37.2929 3.68198L34.4645 6.51041C34.2692 6.70567 34.2692 7.02225 34.4645 7.21751C34.6597 7.41278 34.9763 7.41278 35.1716 7.21751L38.3536 4.03553Z" fill="#EDE2EC"/>
+<path class="contact-arrow" id="Arrow 2" d="M0 38.682L0 39.182L38 39.182V38.682V38.182L0 38.182L0 38.682ZM38.3536 39.0355C38.5488 38.8403 38.5488 38.5237 38.3536 38.3284L35.1716 35.1464C34.9763 34.9512 34.6597 34.9512 34.4645 35.1464C34.2692 35.3417 34.2692 35.6583 34.4645 35.8536L37.2929 38.682L34.4645 41.5104C34.2692 41.7057 34.2692 42.0223 34.4645 42.2175C34.6597 42.4128 34.9763 42.4128 35.1716 42.2175L38.3536 39.0355Z" fill="#EDE2EC"/>
+<path class="contact-arrow" id="Arrow 3" d="M0 73.682L0 74.182L38 74.182V73.682V73.182L0 73.182L0 73.682ZM38.3536 74.0355C38.5488 73.8403 38.5488 73.5237 38.3536 73.3284L35.1716 70.1464C34.9763 69.9512 34.6597 69.9512 34.4645 70.1464C34.2692 70.3417 34.2692 70.6583 34.4645 70.8536L37.2929 73.682L34.4645 76.5104C34.2692 76.7057 34.2692 77.0223 34.4645 77.2175C34.6597 77.4128 34.9763 77.4128 35.1716 77.2175L38.3536 74.0355Z" fill="#EDE2EC"/>
+<path class="contact-arrow" id="Arrow 4" d="M0 108.682L0 109.182L38 109.182V108.682V108.182L0 108.182L0 108.682ZM38.3536 109.036C38.5488 108.84 38.5488 108.524 38.3536 108.328L35.1716 105.146C34.9763 104.951 34.6597 104.951 34.4645 105.146C34.2692 105.342 34.2692 105.658 34.4645 105.854L37.2929 108.682L34.4645 111.51C34.2692 111.706 34.2692 112.022 34.4645 112.218C34.6597 112.413 34.9763 112.413 35.1716 112.218L38.3536 109.036Z" fill="#EDE2EC"/>
+</g>
+</svg>
+      </div>
+
+      <!-- Links & info -->
+      <div class="contacts-links">
+        <p style="position: absolute; left: 0; top: 0;"><a href="mailto:adviventes@gmail.com">adviventes@gmail.com</a></p>
+        <p style="position: absolute; left: 488.5px; top: 0;">Moscow, Russia</p>
+        <p style="position: absolute; left: 0; top: 34px;"><a href="https://github.com/NullOne01" target="_blank" rel="noopener">GitHub</a></p>
+        <p style="position: absolute; left: 488.5px; top: 34px;"><a href="tel:+79208399312">+79208399312</a></p>
+        <p style="position: absolute; left: 0; top: 68px;"><a href="https://www.linkedin.com/in/daniil-fedorov-529749205" target="_blank" rel="noopener">LinkedIn</a></p>
+        <p style="position: absolute; left: 0; top: 102px;"><a href="https://t.me/NullOne01" target="_blank" rel="noopener">Telegram</a></p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- PDF Modal Viewer -->
+  <div class="pdf-modal" id="cvModal">
+    <div class="pdf-dialog">
+      <div class="pdf-header">
+        <div class="pdf-tabs">
+          <button class="pdf-tab-btn active" data-src="output/pdf/gamedev_programmer.pdf">Gamedev CV</button>
+          <button class="pdf-tab-btn" data-src="output/pdf/cpp_engine_programmer.pdf">C++ Engine CV</button>
+          <button class="pdf-tab-btn" data-src="output/pdf/unity_gameplay_programmer.pdf">Unity CV</button>
+        </div>
+        <button class="pdf-close" id="closeCvModal">&times;</button>
+      </div>
+      <iframe class="pdf-frame" id="pdfFrame" src="output/pdf/gamedev_programmer.pdf"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const nameHeading = document.querySelector('.hero-name');
+    const hero = document.querySelector('.main-page');
+    const art = [...document.querySelectorAll('.skills-bg, .education-bg')];
+    let scrollFrame = 0;
+
+    function updateParallax() {
+      scrollFrame = 0;
+      if (motionPreference.matches) return;
+
+      const distance = Math.max(0, Math.min(window.scrollY, hero.offsetHeight));
+      nameHeading.style.setProperty('--texture-offset', distance * 0.35 + 'px');
+
+      for (const image of art) {
+        const section = image.parentElement.getBoundingClientRect();
+        const progress = (innerHeight - section.top) / (innerHeight + section.height);
+        const boundedProgress = Math.max(0, Math.min(1, progress));
+        image.style.setProperty('--art-offset', (boundedProgress - 0.5) * 24 + 'px');
       }
+    }
 
-      function showRandomTea() {
-         const i = randomIndex();
-         img.src = DARLING_PATH + i + '.jpg';
-
-         // перезапуск анимации появления этикетки
-         tag.classList.remove('pop');
-         void tag.offsetWidth;
-         tag.classList.add('pop');
+    function queueParallax() {
+      if (!motionPreference.matches && !scrollFrame) {
+        scrollFrame = requestAnimationFrame(updateParallax);
       }
+    }
 
-      function openTea(e) {
-         if (e) e.stopPropagation();
-         overlay.classList.add('active');
-         showRandomTea();
-      }
+    window.addEventListener('scroll', queueParallax, { passive: true });
+    window.addEventListener('resize', queueParallax);
+    motionPreference.addEventListener('change', queueParallax);
+    queueParallax();
 
-      function closeTea(e) {
-         if (e) e.stopPropagation();
-         overlay.classList.remove('active');
-      }
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.1 });
 
-      // кнопка-чашка
-      teaBtn.addEventListener('click', openTea);
-
-      // клик по любому месту сцены -> новая этикетка
-      overlay.addEventListener('click', showRandomTea);
-
-      // крестик не должен менять картинку
-      closeBtn.addEventListener('click', closeTea);
-
-      // Esc закрывает
-      document.addEventListener('keydown', function (e) {
-         if (e.key === 'Escape') {
-            overlay.classList.remove('active');
-            document.querySelector('.heart-overlay').classList.remove('active');
-         }
+      document.documentElement.classList.add('motion-ready');
+      document.querySelectorAll('[data-reveal], .experience-block').forEach(element => {
+        revealObserver.observe(element);
       });
+    }
 
-      // аккуратно подгружаем картинки заранее (по желанию)
-      window.addEventListener('load', function () {
-         for (let i = 1; i <= DARLING_COUNT; i++) {
-            const pre = new Image();
-            pre.src = DARLING_PATH + i + '.jpg';
-         }
+    const arrows = [...document.querySelectorAll('.contact-arrow')];
+    const links = document.querySelectorAll('.contacts-links a:not([href^="tel:"])');
+    links.forEach((link, index) => {
+      const arrow = arrows[index];
+      function updateArrow() {
+        arrow.classList.toggle('is-active', link.matches(':hover, :focus-visible'));
+      }
+      for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
+        link.addEventListener(event, updateArrow);
+      }
+    });
+
+    // CV Modal
+    const openCvBtn = document.getElementById('openCvBtn');
+    const closeCvModal = document.getElementById('closeCvModal');
+    const cvModal = document.getElementById('cvModal');
+    const pdfFrame = document.getElementById('pdfFrame');
+    const pdfTabs = document.querySelectorAll('.pdf-tab-btn');
+
+    if (openCvBtn && cvModal) {
+      openCvBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        cvModal.classList.add('active');
       });
-   </script>
+      closeCvModal.addEventListener('click', () => {
+        cvModal.classList.remove('active');
+      });
+      cvModal.addEventListener('click', (e) => {
+        if (e.target === cvModal) cvModal.classList.remove('active');
+      });
+      pdfTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          pdfTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          pdfFrame.src = tab.dataset.src;
+        });
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (cvModal) cvModal.classList.remove('active');
+      }
+    });
+  </script>
 </body>
-
 </html>
